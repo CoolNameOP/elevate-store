@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Review | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-purple">
+    <div class="announcement-bar">
+        Delivery Across Bulgaria | Premium Quality | Exclusive Brands
+    </div>
+
+    <header class="main-header">
+        <div class="header-top">
+            <div class="header-left">
+                <a href="/aboutUs">About</a>
+                <a href="/wishlist" class="wishlist-link">
+                    <img src="/images/wishlisticn.png" alt="Wishlist" class="wishlist-icon">
+                </a>
+                <a href="/review" class="review-link">
+                    <img src="/images/star.png" alt="Review" class="review-icon">
+                </a>
+            </div>
+            <div class="logo">
+                <a href="/">
+                    <h1>ELEVATE</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <form action="/search" method="GET" class="search-form">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                        <input type="text" name="q" placeholder="Search..." required>
+                    </form>
+                </div>
+                <% if (locals.user) { %>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: bold; color: var(--accent-purple);">
+                            <%= user.name %>
+                        </span>
+
+                        <% if (user.role==='admin' ) { %>
+                            <a href="/admin"
+                                style="background: #cc4444; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">ADMIN</a>
+                            <% } %>
+
+                                <a href="/logout" style="font-size: 0.8rem; text-decoration: underline;">Logout</a>
+                    </div>
+                    <% } else { %>
+                        <a href="/login" class="login-link">
+                            <img src="/images/loginicn.png" alt="Login" class="login-icon">
+                        </a>
+                        <% } %>
+                            <div class="cart-container">
+                                <a href="/cart" class="cart-link">
+                                    <img src="/images/carticn.png" alt="Cart" class="cart-icon">
+                                </a>
+                                <span class="cart-count">
+                                    (<%= locals.cart ? cart.reduce((total, item)=> total + item.quantity, 0) : 0 %>)
+                                </span>
+                            </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/proteins">Proteins</a></li>
+                <li><a href="/preworkouts">Pre-Workouts</a></li>
+                <li><a href="/vitamins">Vitamins & Health</a></li>
+                <li><a href="/accessories">Accessories</a></li>
+                <li><a href="/aboutUs">Our Brand</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main style="max-width: 600px; margin: 60px auto; padding: 40px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+        <h1 style="font-family: var(--font-heading); color: var(--accent-purple); text-align: center; margin-bottom: 10px;">Share Your Experience</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">Your feedback helps us elevate our standards.</p>
+
+        <% if (success) { %>
+            <div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 4px; margin-bottom: 20px; text-align: center; font-weight: bold;">
+                Thank you! Your review has been successfully submitted.
+            </div>
+        <% } %>
+
+        <form action="/review" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Select Product</label>
+                <select name="product_id" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; outline: none;">
+                    <option value="" disabled selected>-- Choose a product --</option>
+                    <% products.forEach(function(product) { %>
+                        <option value="<%= product.id %>"><%= product.name %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Rating (1 to 5)</label>
+                <select name="rating" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; outline: none;">
+                    <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+                    <option value="4">⭐⭐⭐⭐ (Very Good)</option>
+                    <option value="3">⭐⭐⭐ (Average)</option>
+                    <option value="2">⭐⭐ (Poor)</option>
+                    <option value="1">⭐ (Terrible)</option>
+                </select>
+            </div>
+
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Your Review</label>
+                <textarea name="comment" required rows="5" placeholder="Tell us what you think..." style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px; outline: none; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 10px; width: 100%;">SUBMIT REVIEW</button>
+        </form>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column col-main">
+                <h2 class="footer-logo-text"><em>Thrive</em> With Us</h2>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button type="submit" class="arrow-btn">→</button>
+                </form>
+                <div class="social-icons">
+                    <a target="_blank" href="https://www.instagram.com/ismail46v/">Instagram</a>
+                    <a target="_blank" href="https://open.spotify.com/playlist/4LcOxiLmGxECNzHgOLF9Kg">Spotify</a>
+                    <a target="_blank" href="https://www.linkedin.com/in/ismail-chaushev-648b0b39a">LinkedIn</a>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p class="copyright">© 2026 Elevate Supplements. All rights reserved.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="/#exclusives">Elevate Exclusives</a>
+                <a href="#">Featured Products</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="/AboutUs">Our Story</a>
+                <a href="/review">Write a Review</a> <a href="/AboutUs">Our Brand</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-purple">
+    <main style="max-width: 600px; margin: 80px auto; padding: 40px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+        <h1 style="font-family: var(--font-heading); color: var(--accent-purple); text-align: center; margin-bottom: 30px;">Checkout</h1>
+        
+        <form action="/checkout" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Full Name</label>
+                <input type="text" name="name" value="<%= locals.user ? user.name : '' %>" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Email Address</label>
+                <input type="email" name="email" value="<%= locals.user ? user.email : '' %>" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;">
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 5px;">Delivery Address</label>
+                <textarea name="address" required rows="3" style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 4px;"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="margin-top: 10px; width: 100%;">COMPLETE ORDER</button>
+        </form>
+    </main>
+
+    </body>
+</html>

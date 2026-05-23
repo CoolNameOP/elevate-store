@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body class="bg-purple">
+    <div class="announcement-bar">
+        Delivery Across Bulgaria | Premium Quality | Exclusive Brands
+    </div>
+
+    <header class="main-header">
+        <div class="header-top">
+            <div class="header-left">
+                <a href="/aboutUs">About</a>
+                <a href="/wishlist" class="wishlist-link">
+                    <img src="/images/wishlisticn.png" alt="Wishlist" class="wishlist-icon">
+                </a>
+                <a href="/review" class="review-link">
+                    <img src="/images/star.png" alt="Review" class="review-icon">
+                </a>
+            </div>
+            <div class="logo">
+                <a href="/">
+                    <h1>ELEVATE</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <form action="/search" method="GET" class="search-form">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                        <input type="text" name="q" placeholder="Search..." required>
+                    </form>
+                </div>
+                <% if (locals.user) { %>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: bold; color: var(--accent-purple);">
+                            <%= user.name %>
+                        </span>
+
+                        <% if (user.role==='admin' ) { %>
+                            <a href="/admin"
+                                style="background: #cc4444; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">ADMIN</a>
+                            <% } %>
+
+                                <a href="/logout" style="font-size: 0.8rem; text-decoration: underline;">Logout</a>
+                    </div>
+                    <% } else { %>
+                        <a href="/login" class="login-link">
+                            <img src="/images/loginicn.png" alt="Login" class="login-icon">
+                        </a>
+                        <% } %>
+                            <div class="cart-container">
+                                <a href="/cart" class="cart-link">
+                                    <img src="/images/carticn.png" alt="Cart" class="cart-icon">
+                                </a>
+                                <span class="cart-count">
+                                    (<%= locals.cart ? cart.reduce((total, item)=> total + item.quantity, 0) : 0 %>)
+                                </span>
+                            </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/proteins">Proteins</a></li>
+                <li><a href="/preworkouts">Pre-Workouts</a></li>
+                <li><a href="/vitamins">Vitamins & Health</a></li>
+                <li><a href="/accessories">Accessories</a></li>
+                <li><a href="/aboutUs">Our Brand</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cart-page clearfix">
+        <h1 class="cart-header">Your Cart</h1>
+
+        <% if (cartItems.length> 0) { %>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% let cartTotal=0; cartItems.forEach(function(item) { let itemTotal=parseFloat(item.price) *
+                        item.quantity; cartTotal +=itemTotal; %>
+                        <tr>
+                            <td>
+                                <div class="cart-product-cell">
+                                    <img src="<%= item.imageUrl %>" alt="<%= item.name %>" class="cart-item-img">
+                                    <span class="cart-item-title">
+                                        <%= item.name %>
+                                    </span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="qty-controls">
+                                    <button class="qty-btn minus" data-id="<%= item.id %>">-</button>
+                                    <span class="qty-amount">
+                                        <%= item.quantity %>
+                                    </span>
+                                    <button class="qty-btn plus" data-id="<%= item.id %>">+</button>
+                                </div>
+                            </td>
+                            <td>€<%= itemTotal.toFixed(2) %>
+                            </td>
+                            <td>
+                                <button class="remove-btn" data-id="<%= item.id %>" title="Remove item">🗑️</button>
+                            </td>
+                        </tr>
+                        <% }); %>
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>€<%= cartTotal.toFixed(2) %></span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Estimated Total</span>
+                    <span>€<%= cartTotal.toFixed(2) %></span>
+                </div>
+                <a href="/checkout" class="btn-checkout">PROCEED TO CHECKOUT</a>
+            </div>
+
+            <% } else { %>
+                <div class="empty-cart-msg">
+                    <h2>Your cart is currently empty.</h2>
+                    <p>Continue browsing <a href="/">here</a>.</p>
+                </div>
+                <% } %>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column col-main">
+                <h2 class="footer-logo-text"><em>Thrive</em> With Us</h2>
+
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button type="submit" class="arrow-btn">→</button>
+                </form>
+
+                <div class="social-icons">
+                    <a target="_blank" href="https://www.instagram.com/ismail46v/">Instagram</a>
+                    <a target="_blank" href="https://open.spotify.com/playlist/4LcOxiLmGxECNzHgOLF9Kg">Spotify</a>
+                    <a target="_blank" href="https://www.linkedin.com/in/ismail-chaushev-648b0b39a">LinkedIn</a>
+                </div>
+
+                <div class="legal-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+
+                <p class="copyright">© 2026 Elevate Supplements. All rights reserved.</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="/#exclusives">Elevate Exclusives</a>
+                <a href="#">Featured Products</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="/AboutUs">Our Story</a>
+                <a href="#">Journal</a>
+                <a href="#">Press</a>
+                <a href="#">Our Brand</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('.main-header');
+            if (window.scrollY > 30) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Логика за Увеличаване / Намаляване
+        document.querySelectorAll('.qty-btn').forEach(btn => {
+            btn.addEventListener('click', async function () {
+                const productId = this.getAttribute('data-id');
+                const action = this.classList.contains('plus') ? 'increase' : 'decrease';
+
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('/cart/update', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId, action })
+                    });
+
+                    if (response.ok) {
+                        window.location.reload();
+                    }
+                } catch (error) {
+                    console.error('Error updating cart:', error);
+                    this.disabled = false;
+                }
+            });
+        });
+
+        // Логика за Изтриване
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+            btn.addEventListener('click', async function () {
+                const productId = this.getAttribute('data-id');
+
+                this.style.opacity = '0.5';
+                this.disabled = true;
+
+                try {
+                    const response = await fetch('/cart/remove', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ productId })
+                    });
+
+                    if (response.ok) {
+                        window.location.reload();
+                    }
+                } catch (error) {
+                    console.error('Error removing item:', error);
+                    this.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

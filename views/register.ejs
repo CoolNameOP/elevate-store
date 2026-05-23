@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-purple">
+    <main style="max-width: 400px; margin: 100px auto; padding: 40px; background: #fff; border-radius: 8px; text-align: center;">
+        <h1 style="color: var(--accent-purple); margin-bottom: 20px;">Create Account</h1>
+        
+        <% if (error) { %>
+            <div style="color: red; margin-bottom: 15px; font-size: 0.9rem;"><%= error %></div>
+        <% } %>
+
+        <form action="/register" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+            <input type="text" name="name" placeholder="Full Name" required style="padding: 10px; border: 1px solid #ccc; outline: none;">
+            <input type="email" name="email" placeholder="Email" required style="padding: 10px; border: 1px solid #ccc; outline: none;">
+            <input type="password" name="password" placeholder="Password" required style="padding: 10px; border: 1px solid #ccc; outline: none;">
+            <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">REGISTER</button>
+        </form>
+        
+        <p style="margin-top: 20px; font-size: 0.9rem;">Already have an account? <a href="/login" style="color: var(--accent-purple); text-decoration: underline;">Log in</a></p>
+    </main>
+</body>
+</html>

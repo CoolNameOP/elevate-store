@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Accessories | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="announcement-bar">
+        Delivery Across Bulgaria | Premium Quality | Exclusive Brands
+    </div>
+
+    <header class="main-header">
+        <div class="header-top">
+            <div class="header-left">
+                <a href="/aboutUs">About</a>
+                <a href="/wishlist" class="wishlist-link">
+                    <img src="/images/wishlisticn.png" alt="Wishlist" class="wishlist-icon">
+                </a>
+                <a href="/review" class="review-link">
+                    <img src="/images/star.png" alt="Review" class="review-icon">
+                </a>
+            </div>
+            <div class="logo">
+                <a href="/">
+                    <h1>ELEVATE</h1>
+                </a>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <form action="/search" method="GET" class="search-form">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2"
+                                fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                        <input type="text" name="q" placeholder="Search..." required>
+                    </form>
+                </div>
+                <% if (locals.user) { %>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: bold; color: var(--accent-purple);">
+                            <%= user.name %>
+                        </span>
+
+                        <% if (user.role==='admin' ) { %>
+                            <a href="/admin"
+                                style="background: #cc4444; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">ADMIN</a>
+                            <% } %>
+
+                                <a href="/logout" style="font-size: 0.8rem; text-decoration: underline;">Logout</a>
+                    </div>
+                    <% } else { %>
+                        <a href="/login" class="login-link">
+                            <img src="/images/loginicn.png" alt="Login" class="login-icon">
+                        </a>
+                        <% } %>
+                            <div class="cart-container">
+                                <a href="/cart" class="cart-link">
+                                    <img src="/images/carticn.png" alt="Cart" class="cart-icon">
+                                </a>
+
+                                <span class="cart-count">(<%= locals.cart ? cart.reduce((total, item)=> total +
+                                        item.quantity, 0) : 0 %>)</span>
+                            </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/proteins">Proteins</a></li>
+                <li><a href="/preworkouts">Pre-Workouts</a></li>
+                <li><a href="/vitamins">Vitamins & Health</a></li>
+                <li><a href="/accessories">Accessories</a></li>
+                <li><a href="/aboutUs">Our Brand</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="category-header">
+        <h2>Our Accessories</h2>
+        <p>High-quality accessories to enhance your fitness journey and support your active lifestyle.</p>
+    </section>
+
+    <section class="product-section" style="padding-top: 40px;">
+        <div class="product-grid">
+            <% if (typeof products !=='undefined' && products.length> 0) { %>
+                <% products.forEach(function(product) { %>
+                    <div class="product-card">
+                        <% const isFav=locals.wishlist && locals.wishlist.some(item=> item.id === product.id); %>
+                            <button class="wishlist-btn <%= isFav ? 'active' : '' %>" data-id="<%= product.id %>">
+                                <%= isFav ? '♥' : '♡' %>
+                            </button>
+
+                            <div class="product-image">
+                                <img src="<%= product.imageUrl %>" alt="<%= product.name %>">
+                            </div>
+                            <hr class="card-separator">
+                            <div class="product-info">
+                                <h3 class="product-title">
+                                    <%= product.name %>
+                                </h3>
+                                <p class="price">€<%= product.price %>
+                                </p>
+
+                                <form action="/cart/add" method="POST" class="add-to-cart-form">
+                                    <input type="hidden" name="productId" value="<%= product.id %>">
+                                    <button class="btn-secondary" type="submit">Add to cart</button>
+                                </form>
+                            </div>
+                    </div>
+                    <% }); %>
+                        <% } else { %>
+                            <p>No accessories available at the moment.</p>
+                            <% } %>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column col-main">
+                <h2 class="footer-logo-text"><em>Thrive</em> With Us</h2>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button type="submit" class="arrow-btn">&#8594;</button>
+                </form>
+                <div class="social-icons">
+                    <a target="_blank" href="#">Instagram</a>
+                    <a target="_blank" href="#">Spotify</a>
+                    <a target="_blank" href="#">LinkedIn</a>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <p class="copyright">© 2026 Elevate Supplements. All rights reserved.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="/#exclusives">Elevate Exclusives</a>
+                <a href="#">Featured Products</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="/AboutUs">Our Story</a>
+                <a href="#">Journal</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('.main-header');
+            if (window.scrollY > 30) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        const addToCartForms = document.querySelectorAll('.add-to-cart-form');
+
+        addToCartForms.forEach(form => {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                if (submitBtn.disabled) return;
+
+                submitBtn.disabled = true;
+
+                submitBtn.textContent = 'Adding...';
+                submitBtn.style.backgroundColor = 'var(--accent-purple)';
+                submitBtn.style.color = '#ffffff';
+                submitBtn.style.cursor = 'not-allowed';
+
+                try {
+                    const formData = new URLSearchParams(new FormData(this));
+                    const response = await fetch('/cart/add', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        const cartCounters = document.querySelectorAll('.cart-count');
+                        cartCounters.forEach(counter => {
+                            counter.textContent = `(${data.cartCount})`;
+                        });
+
+                        submitBtn.textContent = 'Added!';
+
+                        // Връщаме стария вид на бутона
+                        setTimeout(() => {
+                            submitBtn.textContent = originalText;
+                            submitBtn.style.backgroundColor = 'transparent';
+                            submitBtn.style.color = 'var(--accent-purple)';
+                            submitBtn.style.cursor = 'pointer';
+                            submitBtn.disabled = false;
+                        }, 1500);
+                    }
+                } catch (error) {
+                    console.error('Error adding to cart:', error);
+                    submitBtn.textContent = 'Error';
+
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.style.backgroundColor = 'transparent';
+                        submitBtn.style.color = 'var(--accent-purple)';
+                        submitBtn.style.cursor = 'pointer';
+                        submitBtn.disabled = false;
+                    }, 1500);
+                }
+            });
+        });
+
+        const wishlistBtns = document.querySelectorAll('.wishlist-btn');
+
+        wishlistBtns.forEach(btn => {
+            btn.addEventListener('click', async function (e) {
+                e.preventDefault();
+                const productId = this.getAttribute('data-id');
+
+                try {
+                    // Пращаме JSON заявка към сървъра
+                    const response = await fetch('/wishlist/toggle', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ productId: productId })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        if (data.isFavorited) {
+                            this.classList.add('active');
+                            this.textContent = '♥';
+                        } else {
+                            this.classList.remove('active');
+                            this.textContent = '♡';
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error toggling wishlist:', error);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

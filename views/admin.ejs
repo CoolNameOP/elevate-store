@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-purple">
+    <header class="main-header" style="padding: 20px 40px; display: flex; justify-content: space-between; align-items: center;">
+        <h1 style="color: var(--accent-purple); font-family: var(--font-heading);">ELEVATE Admin</h1>
+        <a href="/" class="btn-secondary" style="width: auto; margin-top: 0;">Back to Store</a>
+    </header>
+
+    <main style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+        
+        <section style="background: #fff; padding: 30px; border-radius: 8px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 20px; font-family: var(--font-heading);">All Orders</h2>
+            
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 10px;">ID</th>
+                        <th style="padding: 10px;">Date</th>
+                        <th style="padding: 10px;">Customer</th>
+                        <th style="padding: 10px;">Products</th>
+                        <th style="padding: 10px;">Total</th>
+                        <th style="padding: 10px; text-align: right;">Action</th> </tr>
+                </thead>
+                <tbody>
+                    <% if (orders && orders.length > 0) { %>
+                        <% orders.forEach(order => { %>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 15px 10px;">#<%= order.id %></td>
+                                <td style="padding: 15px 10px;"><%= order.created_at %></td>
+                                <td style="padding: 15px 10px;">
+                                    <strong><%= order.name %></strong><br>
+                                    <span style="font-size: 0.85rem; color: #666;"><%= order.email %></span>
+                                </td>
+                                <td style="padding: 15px 10px;">
+                                    <ul style="margin: 0; padding-left: 15px; font-size: 0.9rem;">
+                                        <% if (order.items && order.items.length > 0) { %>
+                                            <% order.items.forEach(item => { %>
+                                                <li><%= item.quantity %>x <%= item.name %></li>
+                                            <% }) %>
+                                        <% } else { %>
+                                            <li style="color: red;">Product data missing</li>
+                                        <% } %>
+                                    </ul>
+                                </td>
+                                <td style="padding: 15px 10px; color: var(--accent-purple); font-weight: bold;">€<%= order.total_price.toFixed(2) %></td>
+                                <td style="padding: 15px 10px; text-align: right;"> <form action="/admin/order/delete" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete this order?');">
+                                        <input type="hidden" name="id" value="<%= order.id %>">
+                                        <button type="submit" style="background: #cc4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr><td colspan="6" style="padding: 20px; text-align: center;">No orders found.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <section style="background: #fff; padding: 30px; border-radius: 8px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 20px; font-family: var(--font-heading);">Product Management</h2>
+            
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 4px; margin-bottom: 30px; border: 1px solid var(--border-color);">
+                <h3 style="margin-bottom: 15px; font-size: 1.1rem;">Add New Product</h3>
+                <form action="/admin/product/add" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" name="name" placeholder="Product Name" required style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid #ccc;">
+                    
+                    <select name="category" required style="padding: 10px; border: 1px solid #ccc;">
+                        <option value="" disabled selected>Category</option>
+                        <option value="protein">Protein</option>
+                        <option value="preworkout">Pre-Workout</option>
+                        <option value="vitamins">Vitamins</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+
+                    <input type="number" name="price" step="0.01" placeholder="Price (€)" required style="width: 100px; padding: 10px; border: 1px solid #ccc;">
+                    <input type="text" name="imageUrl" placeholder="Image URL (e.g. /images/whey.png)" required style="flex: 1; min-width: 200px; padding: 10px; border: 1px solid #ccc;">
+                    
+                    <button type="submit" class="btn-primary" style="margin: 0; padding: 10px 20px;">Add</button>
+                </form>
+            </div>
+
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 10px;">Image</th>
+                        <th style="padding: 10px;">Name</th>
+                        <th style="padding: 10px;">Category</th>
+                        <th style="padding: 10px;">Price</th>
+                        <th style="padding: 10px; text-align: right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (products && products.length > 0) { %>
+                        <% products.forEach(product => { %>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 10px;">
+                                    <img src="<%= product.imageUrl %>" alt="<%= product.name %>" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                </td>
+                                <td style="padding: 10px; font-weight: bold;"><%= product.name %></td>
+                                <td style="padding: 10px; text-transform: capitalize;"><%= product.category %></td>
+                                <td style="padding: 10px; color: var(--accent-purple);">€<%= parseFloat(product.price).toFixed(2) %></td>
+                                <td style="padding: 10px; text-align: right;">
+                                    <form action="/admin/product/delete" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                        <input type="hidden" name="id" value="<%= product.id %>">
+                                        <button type="submit" style="background: #cc4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr><td colspan="5" style="padding: 20px; text-align: center;">No products in database.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <section style="background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            <h2 style="margin-bottom: 20px; font-family: var(--font-heading);">Product Reviews</h2>
+            
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid var(--border-color);">
+                        <th style="padding: 10px;">ID</th>
+                        <th style="padding: 10px;">Product</th>
+                        <th style="padding: 10px;">User</th>
+                        <th style="padding: 10px;">Rating</th>
+                        <th style="padding: 10px;">Comment</th>
+                        <th style="padding: 10px; text-align: right;">Action</th> </tr>
+                </thead>
+                <tbody>
+                    <% if (reviews && reviews.length > 0) { %>
+                        <% reviews.forEach(review => { %>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 15px 10px;">#<%= review.id %></td>
+                                <td style="padding: 15px 10px; font-weight: bold;"><%= review.product_name %></td>
+                                <td style="padding: 15px 10px;"><%= review.user_name %></td>
+                                <td style="padding: 15px 10px; color: #f5b301;">
+                                    <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %>
+                                </td>
+                                <td style="padding: 15px 10px; max-width: 350px; word-wrap: break-word; white-space: pre-wrap;"><%= review.comment %></td>
+                                <td style="padding: 15px 10px; text-align: right;"> <form action="/admin/review/delete" method="POST" style="margin: 0;" onsubmit="return confirm('Are you sure you want to delete this review?');">
+                                        <input type="hidden" name="id" value="<%= review.id %>">
+                                        <button type="submit" style="background: #cc4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr><td colspan="6" style="padding: 20px; text-align: center;">No reviews found.</td></tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</body>
+</html>

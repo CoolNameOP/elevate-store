@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | ELEVATE</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-purple">
+    <div class="announcement-bar">
+        Delivery Across Bulgaria | Premium Quality | Exclusive Brands
+    </div>
+
+    <header class="main-header">
+        <div class="header-top">
+            <div class="header-left">
+                <a href="/aboutUs">About</a>
+                <a href="/wishlist" class="wishlist-link">
+                    <img src="/images/wishlisticn.png" alt="Wishlist" class="wishlist-icon">
+                </a>
+                <a href="/review" class="review-link">
+                    <img src="/images/star.png" alt="Review" class="review-icon">
+                </a>
+            </div>
+            
+            <div class="logo">
+                <a href="/">
+                    <h1>ELEVATE</h1>
+                </a>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-bar">
+                    <form action="/search" method="GET" class="search-form">
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                        <input type="text" name="q" placeholder="Search..." required>
+                    </form>
+                </div>
+                
+                <% if (locals.user) { %>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span style="font-weight: bold; color: var(--accent-purple);">
+                            <%= user.name %>
+                        </span>
+                        
+                        <% if (user.role === 'admin') { %>
+                            <a href="/admin" style="background: #cc4444; color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;">ADMIN</a>
+                        <% } %>
+                        
+                        <a href="/logout" style="font-size: 0.8rem; text-decoration: underline;">Logout</a>
+                    </div>
+                <% } else { %>
+                    <a href="/login" class="login-link">
+                        <img src="/images/loginicn.png" alt="Login" class="login-icon">
+                    </a>
+                <% } %>
+                
+                <div class="cart-container">
+                    <a href="/cart" class="cart-link">
+                        <img src="/images/carticn.png" alt="Cart" class="cart-icon">
+                    </a>
+                    <span class="cart-count">
+                        (<%= locals.cart ? cart.reduce((total, item) => total + item.quantity, 0) : 0 %>)
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="/proteins">Proteins</a></li>
+                <li><a href="/preworkouts">Pre-Workouts</a></li>
+                <li><a href="/vitamins">Vitamins & Health</a></li>
+                <li><a href="/accessories">Accessories</a></li>
+                <li><a href="/aboutUs">Our Brand</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="about-page">
+        <section class="category-header">
+            <h1>Our Story</h1>
+            <p>ELEVATE is born from the obsession with premium performance, absolute purity, and science-backed nutrition.</p>
+        </section>
+
+        <section class="about-section clearfix">
+            <div class="about-container">
+                <div class="about-text-block">
+                    <h2>The Premium Standard</h2>
+                    <p>We don’t believe in shortcuts, hidden blends, or compromises. Every single ELEVATE product is crafted with fully transparent formulas and premium-grade ingredients. Our mission is simple: to provide elite athletes and fitness enthusiasts with the exact tools they need to break their personal records and maximize daily health.</p>
+                    <p>From our high-purity Whey Isolate to our heavy-duty accessories, everything under the ELEVATE name undergoes strict quality checks. Engineered by professionals, tailored for results.</p>
+                </div>
+
+                <div class="about-vison-grid">
+                    <div class="vision-card">
+                        <h3>Clean & Tested</h3>
+                        <p>Every batch is strictly analyzed for provenance, potency, and absolute purity. No fillers, no grey-area substances.</p>
+                    </div>
+                    <div class="vision-card">
+                        <h3>Our Vision</h3>
+                        <p>To redefine the premium supplement market in Bulgaria by setting a higher standard of transparency and trust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column col-main">
+                <h2 class="footer-logo-text"><em>Thrive</em> With Us</h2>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Email">
+                    <button type="submit" class="arrow-btn">→</button>
+                </form>
+                <div class="social-icons">
+                    <a target="_blank" href="https://www.instagram.com/ismail46v/">Instagram</a>
+                    <a target="_blank" href="https://open.spotify.com/playlist/4LcOxiLmGxECNzHgOLF9Kg">Spotify</a>
+                    <a target="_blank" href="https://www.linkedin.com/in/ismail-chaushev-648b0b39a">LinkedIn</a>
+                </div>
+                <div class="legal-links">
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <p class="copyright">© 2026 Elevate Supplements. All rights reserved.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Discover</h3>
+                <a href="/#exclusives">Elevate Exclusives</a>
+                <a href="#">Featured Products</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Customer Support</h3>
+                <a href="#">Delivery & Returns</a>
+                <a href="#">Contact Us</a>
+                <a href="#">FAQs</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <a href="/AboutUs">Our Story</a>
+                <a href="#">Journal</a>
+                <a href="#">Press</a>
+                <a href="/AboutUs">Our Brand</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('.main-header');
+            if (window.scrollY > 30) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
