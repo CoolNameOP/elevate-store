@@ -417,16 +417,14 @@ app.post('/review', async (req, res) => {
     if (!req.session.user) return res.redirect('/login');
 
     const { product_id, rating, comment } = req.body;
-    const user_name = req.session.user.name; // Взимаме името директно от сесията
+    const user_name = req.session.user.name; 
 
     try {
-        // Записваме ревюто в базата данни
         await db.run(
             'INSERT INTO reviews (product_id, user_name, rating, comment) VALUES (?, ?, ?, ?)',
             [product_id, user_name, parseInt(rating), comment]
         );
 
-        // Зареждаме отново формата, но този път показваме съобщение за успех
         const products = await db.all('SELECT id, name FROM products');
         res.render('review', { products: products, success: true });
     } catch (err) {
@@ -437,7 +435,7 @@ app.post('/review', async (req, res) => {
 
 // ЛЮБИМИ (WISHLIST)
 
-app.get('/wishlist', async (req, res) => { // Добавен async
+app.get('/wishlist', async (req, res) => { 
     try {
         const validProducts = await db.all('SELECT id FROM products');
         const validIds = validProducts.map(p => p.id);
